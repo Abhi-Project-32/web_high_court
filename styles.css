@@ -43,6 +43,10 @@
 
   /* Spacing & Shape */
   --container-max: 1240px;
+  --gutter: 24px;
+  /* Side padding that also clears the iPhone notch in landscape */
+  --pad-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  --pad-right: max(var(--gutter), env(safe-area-inset-right, 0px));
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 14px;
@@ -63,6 +67,8 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 86px;
   font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -103,7 +109,7 @@ ul {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--pad-right) 0 var(--pad-left);
 }
 
 .section {
@@ -288,6 +294,7 @@ ul {
   font-size: 1.22rem;
   font-weight: 600;
   color: var(--white);
+  line-height: 1.25;
 }
 
 .fee-highlight-amount {
@@ -302,8 +309,8 @@ ul {
 /* Floating WhatsApp Appointment Button */
 .whatsapp-fab {
   position: fixed;
-  left: 22px;
-  bottom: 22px;
+  left: max(22px, env(safe-area-inset-left, 0px));
+  bottom: max(22px, env(safe-area-inset-bottom, 0px));
   z-index: 800;
   display: inline-flex;
   align-items: center;
@@ -347,6 +354,7 @@ ul {
   color: var(--white);
   background-color: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .btn-outline-light:hover {
@@ -398,7 +406,8 @@ ul {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 9px 0;
+  padding-top: 9px;
+  padding-bottom: 9px;
   flex-wrap: wrap;
 }
 
@@ -528,6 +537,7 @@ ul {
   position: relative;
   padding: 6px 0;
   transition: color var(--transition);
+  white-space: nowrap;
 }
 
 .nav-links a::after {
@@ -568,6 +578,7 @@ ul {
   justify-content: center;
   cursor: pointer;
   color: var(--navy-900);
+  flex-shrink: 0;
 }
 
 /* Mobile Drawer */
@@ -604,7 +615,10 @@ ul {
   height: 100%;
   background: var(--navy-900);
   color: var(--white);
-  padding: 28px 24px;
+  padding: 28px max(24px, env(safe-area-inset-right, 0px)) max(28px, env(safe-area-inset-bottom, 0px)) 24px;
+  gap: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -667,8 +681,8 @@ ul {
    ========================================================================== */
 .hero {
   position: relative;
-  min-height: calc(100vh - 114px);
-  max-height: 920px;
+  min-height: min(calc(100vh - 114px), 920px);
+  min-height: min(calc(100svh - 114px), 920px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -710,7 +724,8 @@ ul {
 .hero-content {
   position: relative;
   z-index: 2;
-  padding: 88px 0 54px;
+  padding-top: 88px;
+  padding-bottom: 54px;
   flex: 1;
   display: flex;
   align-items: center;
@@ -718,7 +733,7 @@ ul {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
   gap: 48px;
   align-items: end;
   width: 100%;
@@ -738,6 +753,7 @@ ul {
   text-transform: uppercase;
   color: var(--gold-300);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   margin-bottom: 22px;
 }
 
@@ -777,6 +793,7 @@ ul {
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-left: 3px solid var(--gold-400);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-radius: var(--radius-md);
   padding: 24px 26px;
   max-width: 380px;
@@ -822,12 +839,13 @@ ul {
   z-index: 2;
   background: rgba(7, 17, 30, 0.84);
   backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid rgba(182, 145, 72, 0.30);
 }
 
 .metrics-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .metric-item {
@@ -860,7 +878,7 @@ ul {
 .photo-credit {
   position: absolute;
   right: 18px;
-  bottom: 108px;
+  bottom: calc(100% + 12px);
   z-index: 3;
   font-size: 0.68rem;
   color: rgba(255, 255, 255, 0.56);
@@ -868,6 +886,7 @@ ul {
   padding: 4px 10px;
   border-radius: 4px;
   backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 /* ==========================================================================
@@ -875,7 +894,7 @@ ul {
    ========================================================================== */
 .about-grid {
   display: grid;
-  grid-template-columns: 0.96fr 1.04fr;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
   gap: 64px;
   align-items: center;
 }
@@ -938,7 +957,7 @@ ul {
 
 .pillars-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   margin: 28px 0 32px;
 }
@@ -956,6 +975,7 @@ ul {
   font-size: 1.18rem;
   color: var(--navy-900);
   margin-bottom: 4px;
+  line-height: 1.25;
 }
 
 .pillar-item p {
@@ -1026,7 +1046,7 @@ ul {
 
 .practices-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -1125,7 +1145,7 @@ ul {
    ========================================================================== */
 .jurisdiction-grid {
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: 56px;
   align-items: center;
 }
@@ -1158,6 +1178,8 @@ ul {
   font-size: 1.38rem;
   color: var(--gold-300);
   letter-spacing: 0.01em;
+  display: block;
+  line-height: 1.2;
 }
 
 .bench-live-badge {
@@ -1170,6 +1192,8 @@ ul {
   background: rgba(182, 145, 72, 0.16);
   color: var(--gold-300);
   border: 1px solid var(--gold-border);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .avadh-map-svg {
@@ -1181,7 +1205,7 @@ ul {
 
 .bench-facts-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -1203,6 +1227,9 @@ ul {
 .bench-fact span {
   font-size: 0.74rem;
   color: rgba(255, 255, 255, 0.72);
+  display: block;
+  margin-top: 4px;
+  line-height: 1.4;
 }
 
 /* Senior Counsel Monogram Crest Plate */
@@ -1379,7 +1406,7 @@ ul {
    ========================================================================== */
 .partners-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px;
   margin-bottom: 44px;
 }
@@ -1431,6 +1458,7 @@ ul {
   padding: 5px 12px;
   border-radius: var(--radius-sm);
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .partner-body {
@@ -1452,6 +1480,7 @@ ul {
   font-weight: 600;
   color: var(--navy-900);
   margin-bottom: 6px;
+  line-height: 1.25;
 }
 
 .partner-edu {
@@ -1500,7 +1529,7 @@ ul {
 
 .associates-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -1542,7 +1571,7 @@ ul {
    ========================================================================== */
 .cases-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -1610,6 +1639,8 @@ ul {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
   font-size: 0.76rem;
   color: var(--ink-500);
 }
@@ -1631,7 +1662,7 @@ ul {
    ========================================================================== */
 .process-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
   position: relative;
 }
@@ -1659,6 +1690,7 @@ ul {
   font-size: 1.38rem;
   color: var(--navy-900);
   margin-bottom: 8px;
+  line-height: 1.25;
 }
 
 .process-step p {
@@ -1703,6 +1735,7 @@ ul {
   font-size: 1.25rem;
   font-weight: 600;
   color: var(--navy-900);
+  line-height: 1.35;
 }
 
 .faq-icon {
@@ -1743,7 +1776,7 @@ ul {
    ========================================================================== */
 .contact-grid {
   display: grid;
-  grid-template-columns: 0.88fr 1.12fr;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   gap: 48px;
   align-items: start;
 }
@@ -1761,6 +1794,7 @@ ul {
   font-family: var(--font-serif);
   font-size: 1.8rem;
   margin-bottom: 10px;
+  line-height: 1.25;
 }
 
 .contact-card-dark > p {
@@ -1805,6 +1839,7 @@ ul {
   font-size: 0.9rem;
   color: rgba(255, 255, 255, 0.9);
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .urgent-banner {
@@ -1845,6 +1880,8 @@ ul {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
   font-size: 0.78rem;
   color: var(--ink-500);
   background: var(--white);
@@ -1869,6 +1906,7 @@ ul {
   font-size: 1.95rem;
   color: var(--navy-900);
   margin-bottom: 6px;
+  line-height: 1.25;
 }
 
 .form-panel > p {
@@ -1879,7 +1917,7 @@ ul {
 
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -1887,6 +1925,7 @@ ul {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .form-group.full {
@@ -1909,6 +1948,8 @@ ul {
   background: var(--ivory-50);
   font-size: 0.92rem;
   transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+  width: 100%;
+  min-width: 0;
 }
 
 .form-group input:focus,
@@ -1937,6 +1978,8 @@ ul {
 .form-consent input {
   margin-top: 3px;
   accent-color: var(--navy-900);
+  width: auto;
+  flex-shrink: 0;
 }
 
 .form-message {
@@ -1973,7 +2016,7 @@ ul {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.45fr 1fr 1fr 1.15fr;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr);
   gap: 44px;
   padding-bottom: 52px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -2057,6 +2100,7 @@ ul {
   z-index: 1200;
   background: rgba(7, 17, 30, 0.78);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -2079,6 +2123,7 @@ ul {
   box-shadow: var(--shadow-lg);
   border-top: 4px solid var(--gold-500);
   animation: modalIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  max-height: 88dvh;
 }
 
 @keyframes modalIn {
@@ -2127,6 +2172,8 @@ ul {
   line-height: 1.68;
   overflow-y: auto;
   flex: 1;
+  min-height: 0;
+  overscroll-behavior: contain;
 }
 
 .modal-body ul {
@@ -2174,8 +2221,8 @@ ul {
    ========================================================================== */
 .back-to-top {
   position: fixed;
-  right: 22px;
-  bottom: 22px;
+  right: max(22px, env(safe-area-inset-right, 0px));
+  bottom: max(22px, env(safe-area-inset-bottom, 0px));
   z-index: 800;
   width: 44px;
   height: 44px;
@@ -2208,41 +2255,55 @@ ul {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
-@media (max-width: 1100px) {
-  .practices-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .associates-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .process-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 960px) {
-  .nav-links,
-  .header-actions .btn-navy {
+/* The full menu needs about 1160px; below that, use the drawer */
+@media (max-width: 1180px) {
+  .nav-links {
     display: none;
   }
   .mobile-toggle {
     display: inline-flex;
   }
+  /* Icon only, so the button hides less of the page */
+  .whatsapp-fab {
+    padding: 13px;
+  }
+  .whatsapp-fab span {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .utility-left .utility-sep,
+  .utility-left .status-pill ~ span {
+    display: none;
+  }
+  .practices-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .associates-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
   .hero {
-    min-height: auto;
-    max-height: none;
+    min-height: 0;
   }
   .hero-content {
-    padding: 64px 0 42px;
+    padding-top: 64px;
+    padding-bottom: 42px;
   }
   .hero-grid,
   .about-grid,
   .jurisdiction-grid,
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
   .hero-court-card {
@@ -2256,10 +2317,10 @@ ul {
   }
   .partners-grid,
   .cases-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .metrics-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .metric-item:nth-child(2) {
     border-right: none;
@@ -2271,13 +2332,38 @@ ul {
   .photo-credit {
     display: none;
   }
+  /* iPhones zoom the page when a field's text is under 16px */
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .utility-bar {
+    display: none;
+  }
+}
+
+/* Two-column tablets: the third partner card fills its row */
+@media (min-width: 641px) and (max-width: 960px) {
+  .partner-card:last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+  .partner-card:last-child .partner-photo {
+    height: 100%;
+  }
 }
 
 @media (max-width: 640px) {
   .section {
     padding: 68px 0;
   }
-  .utility-bar {
+  .header-actions .btn-navy {
     display: none;
   }
   .practices-grid,
@@ -2288,7 +2374,7 @@ ul {
   .pillars-list,
   .form-grid,
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .form-panel {
     padding: 26px 20px;
@@ -2297,12 +2383,114 @@ ul {
     padding: 28px 22px;
   }
   .metrics-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .metric-item {
     padding: 18px 14px;
   }
   .hero-actions .btn {
     width: 100%;
+  }
+  .form-panel .btn {
+    white-space: normal;
+    letter-spacing: 0;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .form-panel .btn svg {
+    flex-shrink: 0;
+  }
+  .hero-badge {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    gap: 7px;
+    padding: 7px 12px;
+  }
+  .hero-badge span:first-child {
+    white-space: nowrap;
+  }
+  .bench-showcase-card {
+    padding: 22px 18px;
+  }
+  /* Keep the district map readable when it shrinks */
+  .avadh-map-svg .map-labels {
+    font-size: 14px;
+  }
+  .avadh-map-svg .map-hub-label {
+    font-size: 8.5px;
+    letter-spacing: 0;
+  }
+  .associates-bar {
+    padding: 24px 20px;
+  }
+  .modal-overlay {
+    padding: 14px;
+  }
+  .modal-head {
+    padding: 20px 20px 14px;
+  }
+  .modal-head h3 {
+    font-size: 1.45rem;
+  }
+  .modal-body {
+    padding: 16px 20px;
+  }
+  .modal-foot {
+    padding: 14px 20px 18px;
+  }
+  .modal-foot .btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* Small phones (iPhone SE and similar) */
+@media (max-width: 380px) {
+  :root {
+    --gutter: 18px;
+  }
+  .site-header .brand {
+    gap: 10px;
+  }
+  .site-header .brand-crest {
+    width: 38px;
+    height: 38px;
+  }
+  .site-header .brand-name {
+    font-size: 1.22rem;
+  }
+  .site-header .brand-sub {
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+  }
+  .btn {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .btn-sm {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+/* Phones held sideways: leave room to read the notice and practice details */
+@media (max-height: 480px) {
+  .modal-overlay {
+    padding: 8px max(8px, env(safe-area-inset-right, 0px)) 8px max(8px, env(safe-area-inset-left, 0px));
+  }
+  .modal-box {
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .modal-head {
+    padding: 12px 20px 8px;
+  }
+  .modal-head h3 {
+    font-size: 1.3rem;
+  }
+  .modal-body {
+    padding: 10px 20px;
+  }
+  .modal-foot {
+    padding: 8px 20px 10px;
   }
 }

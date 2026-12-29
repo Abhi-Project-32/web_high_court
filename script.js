@@ -607,6 +607,12 @@
     });
   });
 
+  // Refit the open answer when the screen is rotated or resized
+  window.addEventListener('resize', () => {
+    const answer = document.querySelector('.faq-item.open .faq-answer');
+    if (answer) answer.style.maxHeight = answer.scrollHeight + 32 + 'px';
+  });
+
   /* ------------------------------------------------------------------------
      9. Consultation Request Form — Direct WhatsApp Dispatch
      ------------------------------------------------------------------------ */
