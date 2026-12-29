@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DASTOOR LAW CHAMBERS — Interactive Logic
+   LEGAL POINT ASSOCIATES — Interactive Logic
    High Court of Judicature at Allahabad, Lucknow Bench
    ========================================================================== */
 
@@ -279,7 +279,7 @@
   const bciAgreeBtn = document.getElementById('bciAgreeBtn');
   const bciDeclineBtn = document.getElementById('bciDeclineBtn');
   const reopenDisclaimerBtn = document.getElementById('reopenDisclaimerBtn');
-  const BCI_KEY = 'dastoor_bci_acknowledged_v1';
+  const BCI_KEY = 'lpa_bci_acknowledged_v1';
 
   function openModal(el) {
     if (!el) return;
@@ -608,10 +608,17 @@
   });
 
   /* ------------------------------------------------------------------------
-     9. Consultation Request Form Validation & Ticket Confirmation
+     9. Consultation Request Form — Direct WhatsApp Dispatch
      ------------------------------------------------------------------------ */
+  const WHATSAPP_NUMBER = '918114277368';
   const form = document.getElementById('consultationForm');
   const formMsg = document.getElementById('formMessage');
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, (ch) => (
+      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+    ));
+  }
 
   if (form && formMsg) {
     form.addEventListener('submit', (e) => {
@@ -622,8 +629,10 @@
       const name = document.getElementById('fullName').value.trim();
       const phone = document.getElementById('phone').value.trim();
       const email = document.getElementById('email').value.trim();
-      const district = document.getElementById('clientDistrict').value;
+      const district = document.getElementById('clientDistrict').value || 'Not specified';
       const matter = document.getElementById('matterType').value;
+      const mode = document.getElementById('consultMode').value;
+      const brief = document.getElementById('caseBrief').value.trim();
       const consent = document.getElementById('formConsent').checked;
 
       const phoneDigits = phone.replace(/\D/g, '');
@@ -653,14 +662,33 @@
         return;
       }
 
-      const refNum = `DLC-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+      const refNum = `LPA-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+      const messageLines = [
+        '*New Consultation Request — Legal Point Associates*',
+        `Ref No: ${refNum}`,
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        email ? `Email: ${email}` : null,
+        `District: ${district}`,
+        `Matter Category: ${matter}`,
+        `Preferred Mode: ${mode}`,
+        'Fee Package: Consultation Fee + Affidavit Filing (₹3,500)',
+        brief ? `Case Summary: ${brief}` : 'Case Summary: (Will share during consultation)',
+        '',
+        'Sent via Legal Point Associates Website (Block-B, Advocate Hall, High Court, Lucknow).'
+      ].filter((line) => line !== null);
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageLines.join('\n'))}`;
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+
       formMsg.classList.add('success');
       formMsg.innerHTML = `
-        <strong>Inquiry Logged — Reference No. ${refNum}</strong><br>
-        Thank you, ${name.replace(/[<>&]/g, '')}. Your consultation request regarding <em>${matter}</em>
-        (${district || 'Lucknow Bench'}) has been queued for our clerking desk.
-        A chamber clerk will reach out on <strong>${phone.replace(/[<>&]/g, '')}</strong> during office hours
-        to confirm your briefing slot. <em>(Demo mode: no data leaves your browser.)</em>
+        <strong>WhatsApp Ready — Reference No. ${refNum}</strong><br>
+        Thank you, ${escapeHtml(name)}. Your consultation request regarding <em>${escapeHtml(matter)}</em>
+        (${escapeHtml(district)}) has been prepared with the <strong>₹3,500 Consultation + Affidavit Filing</strong> package
+        and opened in WhatsApp (<strong>+91 81142 77368</strong>).<br>
+        <a class="wa-inline-btn" href="${waUrl}" target="_blank" rel="noopener noreferrer">Open Message in WhatsApp ↗</a>
       `;
       form.reset();
     });

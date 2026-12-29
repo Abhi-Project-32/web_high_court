@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DASTOOR LAW CHAMBERS — Design System & Layout
+   LEGAL POINT ASSOCIATES — Design System & Layout
    High Court of Judicature at Allahabad, Lucknow Bench
    ========================================================================== */
 
@@ -245,6 +245,101 @@ ul {
 .btn-navy:hover {
   background-color: var(--navy-700);
   transform: translateY(-2px);
+}
+
+.btn-whatsapp {
+  background: linear-gradient(135deg, #25d366 0%, #1da851 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(29, 168, 81, 0.28);
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #2ae06e 0%, #1fa854 100%);
+  box-shadow: 0 12px 28px rgba(29, 168, 81, 0.36);
+}
+
+/* Fee Highlight Strip in Consultation Form */
+.fee-highlight-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--navy-900);
+  color: var(--white);
+  border-left: 4px solid var(--gold-400);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin-bottom: 24px;
+}
+
+.fee-highlight-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+  margin-bottom: 2px;
+}
+
+.fee-highlight-title {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.fee-highlight-amount {
+  font-family: var(--font-serif);
+  font-size: 1.95rem;
+  font-weight: 700;
+  color: var(--gold-300);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* Floating WhatsApp Appointment Button */
+.whatsapp-fab {
+  position: fixed;
+  left: 22px;
+  bottom: 22px;
+  z-index: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: #1fa854;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(29, 168, 81, 0.38);
+  transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.whatsapp-fab:hover {
+  transform: translateY(-3px);
+  background: #189147;
+  box-shadow: 0 14px 30px rgba(29, 168, 81, 0.46);
+}
+
+.wa-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  background: #1fa854;
+  color: #ffffff !important;
+  font-size: 0.83rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.wa-inline-btn:hover {
+  background: #189147;
 }
 
 .btn-outline-light {
@@ -1922,7 +2017,7 @@ ul {
 }
 
 .footer-bottom {
-  padding: 22px 68px 28px 0;
+  padding: 22px 0 78px;
   display: flex;
   align-items: center;
   justify-content: space-between;
